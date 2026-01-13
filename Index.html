@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 23rd 💖</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: radial-gradient(circle at top, #111, #000);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+    position: relative;
+    height: 100vh;
+}
+
+/* ✨ Floating stars */
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.7;
+    animation: twinkle 3s infinite alternate, drift linear infinite;
+}
+@keyframes twinkle { from {opacity:0.3;} to {opacity:1;} }
+@keyframes drift { from {transform:translate(0,0);} to {transform:translate(-150px,50px);} }
+
+/* ✨ Floating sparkles */
+.sparkle {
+    position: absolute;
+    background: #ffd6ff;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: sparkleMove linear infinite, sparkleFade 2s infinite alternate;
+}
+@keyframes sparkleMove { from {transform:translateY(0);} to {transform:translateY(100vh);} }
+@keyframes sparkleFade { from {opacity:0.3;} to {opacity:1;} }
+
+.container {
+    padding: 20px;
+    max-width: 480px;
+    margin: auto;
+    opacity: 0;
+    animation: fadeIn 2s forwards 1s;
+}
+@keyframes fadeIn { to { opacity: 1; } }
+
+img {
+    width: 100%;
+    border-radius: 18px;
+    margin-top: 25px;
+    box-shadow: 0 15px 40px rgba(255,255,255,0.15);
+}
+
+h1 { font-size: 2em; margin: 20px 0 10px; }
+#typedText { font-size: 1.05em; line-height: 1.7; margin: 20px 0; min-height: 120px; opacity: 0.9; }
+
+.button {
+    display: block;
+    margin: 15px auto;
+    padding: 14px 22px;
+    font-size: 1em;
+    border-radius: 30px;
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(90deg, #ff5f6d, #ffc371);
+    width: 90%;
+    max-width: 320px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    transition: transform 0.2s ease, opacity 0.5s;
+    opacity: 0;
+}
+.button.secondary { background: linear-gradient(90deg,#6dd5fa,#8ec5fc); }
+.button.show { opacity: 1; }
+.button:hover { transform: scale(1.05); }
+
+.candles { font-size: 2em; margin: 20px 0; transition: opacity 2s ease; }
+.candles.off { opacity: 0; }
+
+#countdown { font-size: 4em; font-weight: bold; margin: 20px 0; opacity: 0; animation: popIn 1s forwards; }
+@keyframes popIn { from {opacity:0; transform:scale(0.5);} to {opacity:1; transform:scale(1);} }
+
+footer { margin: 40px 0 20px; font-size: 0.8em; opacity: 0.5; }
+
+@media (max-width: 480px) { h1 { font-size: 1.8em; } .button { font-size: 0.95em; } }
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="birthday.mp3"></audio>
+
+<div class="container">
+
+    <div id="countdown">23</div>
+
+    <img src="Us.jpg" alt="Us">
+
+    <h1>Happy 23rd Birthday 💖</h1>
+
+    <div class="candles" id="candles">🕯️ 🕯️ 🕯️</div>
+
+    <div id="typedText"></div>
+
+    <a class="button" id="gift1" href="https://docs.google.com/document/d/1Lt8xaQHEnwsDcisuQUpw1Koa3Ix7w3FZJg90FKUZ6lc/edit?usp=drivesdk" target="_blank">
+        📖 My Words for You
+    </a>
+
+    <a class="button secondary" id="gift2" href="https://amapof.us/map?mou=c2de91a8-aa47-4f8b-9224-ab949def7dfd" target="_blank">
+        🗺️ the beginning of a story
+    </a>
+
+    <footer>Made with love 🤍</footer>
+</div>
+
+<script>
+// 🌌 Stars
+for(let i=0;i<80;i++){
+    const star=document.createElement("div");
+    star.className="star";
+    const size=Math.random()*3+1;
+    star.style.width=size+"px";
+    star.style.height=size+"px";
+    star.style.top=Math.random()*100+"vh";
+    star.style.left=Math.random()*100+"vw";
+    star.style.animationDuration=`${Math.random()*3+2}s, ${Math.random()*30+20}s`;
+    document.body.appendChild(star);
+}
+
+// ✨ Floating sparkles
+function createSparkle(){
+    const s=document.createElement("div");
+    s.className="sparkle";
+    s.style.left=Math.random()*100+"vw";
+    s.style.animationDuration=(2+Math.random()*3)+"s";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),5000);
+}
+setInterval(createSparkle,200);
+
+// ✍️ Typing effect
+const text=`Since we cannot meet, this is my virtual gift to you.
+I wanted something physical, something you could touch,
+but it couldn’t happen —
+so this is my way of being there,
+even from far away.`;
+const typedText=document.getElementById("typedText");
+const buttons=document.querySelectorAll(".button");
+let index=0;
+
+function typeEffect(){
+    if(index<text.length){
+        typedText.innerHTML+=text.charAt(index);
+        index++;
+        setTimeout(typeEffect,35);
+    }else{
+        buttons.forEach((btn,i)=>setTimeout(()=>btn.classList.add("show"),400*(i+1)));
+    }
+}
+
+// 🎵 Start music & typing on first tap
+document.body.addEventListener("click",()=>{
+    const music=document.getElementById("music");
+    if(music.paused){
+        music.play();
+        typeEffect();
+    }
+},{once:true});
+
+// 🕯 Candle blow-out when music ends
+document.getElementById("music").addEventListener("ended",()=>{
+    document.getElementById("candles").classList.add("off");
+});
+</script>
+
+</body>
+</html>
